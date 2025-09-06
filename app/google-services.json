@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "555542507251",
+    "project_id": "panchkarma-28bc4",
+    "storage_bucket": "panchkarma-28bc4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:555542507251:android:6db71f31b4a88c2c041186",
+        "android_client_info": {
+          "package_name": "com.dreamweavers.panchkarma"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxHm3WaH_TXKCgXONjjIePXxXVkbYNiaI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
