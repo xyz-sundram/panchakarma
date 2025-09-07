@@ -1,0 +1,59 @@
+name: Android CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout source code
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Setup JDK 17 for Android Gradle build
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Setup Gradle cache (faster builds)
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      # Grant permission
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # Build Debug APK (for testing)
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+
+      # Build Release APK (for production)
+      - name: Build Release APK
+        run: ./gradlew assembleRelease
+
+      # Show all APKs so we confirm correct path
+      - name: List APK outputs
+        run: ls -R app/build/outputs/apk/
+
+      # Upload Debug APK to Telegram
+      - name: Send Debug APK to Telegram
+        run: |
+          curl -F chat_id=${{ secrets.TELEGRAM_CHAT_ID }} \
+               -F document=@app/build/outputs/apk/debug/app-debug.apk \
+               -F caption="📱 Debug build of *${{ github.repository }}*%0ACommit: ${{ github.sha }}%0ABy: ${{ github.actor }}%0A[View Commit](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }})" \
+               https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendDocument
+
+      # Upload Release APK to Telegram
+      - name: Send Release APK to Telegram
+        run: |
+          curl -F chat_id=${{ secrets.TELEGRAM_CHAT_ID }} \
+               -F document=@app/build/outputs/apk/release/app-release.apk \
+               -F caption="📱 Release build of *${{ github.repository }}*%0ACommit: ${{ github.sha }}%0ABy: ${{ github.actor }}%0A[View Commit](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }})" \
+               https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendDocument
