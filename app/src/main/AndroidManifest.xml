@@ -18,6 +18,10 @@
             android:name=".LoginActivity"
             android:exported="false" />
 
+        <activity android:name=".PostAuth"
+            android:exported="false" />
+
+
         <!-- Welcome splash screen (app entry point) -->
         <activity
             android:name=".WelcomeActivity"
