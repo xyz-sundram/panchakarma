@@ -42,18 +42,36 @@ jobs:
       - name: List APK outputs
         run: ls -R app/build/outputs/apk/
 
-      # Upload Debug APK to Telegram
+      # Upload Debug APK as artifact
+      - name: Upload Debug APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      # Upload Release APK as artifact
+      - name: Upload Release APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: app/build/outputs/apk/release/*.apk
+
+      # Send Debug APK to Telegram
       - name: Send Debug APK to Telegram
         run: |
+          DEBUG_APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
           curl -F chat_id=${{ secrets.TELEGRAM_CHAT_ID }} \
-               -F document=@app/build/outputs/apk/debug/app-debug.apk \
-               -F caption="📱 Debug build of *${{ github.repository }}*%0ACommit: ${{ github.sha }}%0ABy: ${{ github.actor }}%0A[View Commit](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }})" \
+               -F document=@$DEBUG_APK \
+               -F caption="📱 <b>Debug build</b> of <b>${{ github.repository }}</b>\nCommit: <code>${{ github.sha }}</code>\nMessage: ${{ github.event.head_commit.message }}\nBy: <b>${{ github.actor }}</b>\n<a href='${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}'>View Commit</a>" \
+               -F parse_mode=HTML \
                https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendDocument
 
-      # Upload Release APK to Telegram
+      # Send Release APK to Telegram (auto-detect)
       - name: Send Release APK to Telegram
         run: |
+          RELEASE_APK=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
           curl -F chat_id=${{ secrets.TELEGRAM_CHAT_ID }} \
-               -F document=@app/build/outputs/apk/release/app-release.apk \
-               -F caption="📱 Release build of *${{ github.repository }}*%0ACommit: ${{ github.sha }}%0ABy: ${{ github.actor }}%0A[View Commit](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }})" \
+               -F document=@$RELEASE_APK \
+               -F caption="📱 <b>Release build</b> of <b>${{ github.repository }}</b>\nCommit: <code>${{ github.sha }}</code>\nMessage: ${{ github.event.head_commit.message }}\nBy: <b>${{ github.actor }}</b>\n<a href='${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}'>View Commit</a>" \
+               -F parse_mode=HTML \
                https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendDocument
