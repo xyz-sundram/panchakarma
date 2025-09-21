@@ -34,7 +34,7 @@ class PostAuth : AppCompatActivity() {
         if (userId == null) {
             hideProgressDialog()
             // User not logged in, go back to login
-            startActivity(Intent(this, LoginActivity::class.java))
+            startActivity(Intent(this, OtpActivity::class.java))
             finish()
             return
         }
@@ -139,7 +139,7 @@ class PostAuth : AppCompatActivity() {
         showProgressDialog("Signing out...")
         auth.signOut()
         hideProgressDialog()
-        startActivity(Intent(this, LoginActivity::class.java))
+        startActivity(Intent(this, OtpActivity::class.java))
         finish()
     }
 

@@ -15,7 +15,7 @@
 
         <!-- Phone number + OTP login screen -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".OtpActivity"
             android:exported="false" />
 
         <activity android:name=".PostAuth"

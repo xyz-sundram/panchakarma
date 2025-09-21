@@ -18,7 +18,7 @@ class WelcomeActivity : AppCompatActivity() {
             setContentView(R.layout.activity_welcome)
 
             findViewById<android.widget.Button>(R.id.btn_start).setOnClickListener {
-                val intent = Intent(this, LoginActivity::class.java)
+                val intent = Intent(this, OtpActivity::class.java)
                 startActivity(intent)
             }
         }
