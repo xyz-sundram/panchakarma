@@ -16,11 +16,13 @@ class PostAuth : AppCompatActivity() {
     private lateinit var auth: FirebaseAuth
     private var progressDialog: ProgressDialog? = null
 
+    private val DATABASE_URL = "https://panchkarma-28bc4-default-rtdb.asia-southeast1.firebasedatabase.app"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         auth = FirebaseAuth.getInstance()
-        database = FirebaseDatabase.getInstance().getReference("users")
+        database = FirebaseDatabase.getInstance(DATABASE_URL).getReference("users")
 
         // Show loading while checking user data
         showProgressDialog("Checking user data...")
