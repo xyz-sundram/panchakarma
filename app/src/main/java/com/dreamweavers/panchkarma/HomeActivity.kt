@@ -15,6 +15,7 @@ import com.dreamweavers.panchkarma.adapter.TherapyAdapter
 import com.dreamweavers.panchkarma.database.AppDatabase
 import com.dreamweavers.panchkarma.model.Therapy
 import com.dreamweavers.panchkarma.model.TherapyStatus
+import com.dreamweavers.panchkarma.notifications.NotificationHelper
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
@@ -131,6 +132,8 @@ class HomeActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repository.ensureSeedData(buildDummyData())
             viewModel.markLoaded()
+            // After ensuring data, schedule reminders for upcoming/current sessions
+            scheduleReminders()
         }
     }
 
@@ -226,5 +229,48 @@ class HomeActivity : AppCompatActivity() {
                 duration = 60
             )
         )
+    }
+
+    private fun scheduleReminders() {
+        lifecycleScope.launch {
+            database.therapyDao().getAllTherapies().collectLatest { therapies ->
+                val now = System.currentTimeMillis()
+                therapies.forEach { therapy ->
+                    val startTime = therapy.scheduledTime.time
+                    // Pre-procedure: 30 minutes before
+                    val preTime = startTime - 30 * 60 * 1000
+                    if (preTime > now) {
+                        NotificationHelper.scheduleExact(
+                            this@HomeActivity,
+                            preTime,
+                            ("pre" + therapy.id).hashCode(),
+                            getString(R.string.notif_title_pre, therapy.name),
+                            getString(R.string.notif_body_pre)
+                        )
+                    }
+                    // Start reminder: at start
+                    if (startTime > now) {
+                        NotificationHelper.scheduleExact(
+                            this@HomeActivity,
+                            startTime,
+                            ("start" + therapy.id).hashCode(),
+                            getString(R.string.notif_title_start, therapy.name),
+                            getString(R.string.notif_body_start)
+                        )
+                    }
+                    // Post-procedure: 1 hour after
+                    val postTime = startTime + (therapy.duration + 60) * 60 * 1000L
+                    if (postTime > now) {
+                        NotificationHelper.scheduleExact(
+                            this@HomeActivity,
+                            postTime,
+                            ("post" + therapy.id).hashCode(),
+                            getString(R.string.notif_title_post, therapy.name),
+                            getString(R.string.notif_body_post)
+                        )
+                    }
+                }
+            }
+        }
     }
 }

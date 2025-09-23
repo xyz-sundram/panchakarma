@@ -5,4 +5,14 @@
     <string name="current_therapy_name">Current Therapy: %1$s</string>
     <string name="started_at_time">Started at %1$s</string>
     <string name="no_ongoing_therapy">No ongoing therapy at the moment</string>
+    
+    <!-- Notifications -->
+    <string name="notif_channel_name">Therapy Reminders</string>
+    <string name="notif_channel_desc">Reminders for upcoming sessions and care instructions</string>
+    <string name="notif_title_pre">Prepare for %1$s</string>
+    <string name="notif_body_pre">Your session starts soon. Please follow pre‑procedure steps.</string>
+    <string name="notif_title_start">%1$s starting now</string>
+    <string name="notif_body_start">It’s time for your therapy session.</string>
+    <string name="notif_title_post">Aftercare for %1$s</string>
+    <string name="notif_body_post">Please follow the post‑procedure care instructions.</string>
 </resources>
