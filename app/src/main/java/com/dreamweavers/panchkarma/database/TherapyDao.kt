@@ -13,6 +13,9 @@ interface TherapyDao {
     @Query("SELECT * FROM therapies WHERE status = :status LIMIT 1")
     suspend fun getTherapyByStatus(status: TherapyStatus): Therapy?
 
+    @Query("SELECT * FROM therapies WHERE status = :status LIMIT 1")
+    fun observeTherapyByStatus(status: TherapyStatus): Flow<Therapy?>
+
     @Insert
     suspend fun insertTherapy(therapy: Therapy)
 

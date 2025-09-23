@@ -5,7 +5,10 @@ import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.dreamweavers.panchkarma.adapter.TherapyAdapter
@@ -25,6 +28,8 @@ import java.util.*
 class HomeActivity : AppCompatActivity() {
 
     private lateinit var database: AppDatabase
+    private lateinit var repository: TherapyRepository
+    private lateinit var viewModel: HomeViewModel
     private lateinit var therapyAdapter: TherapyAdapter
     private lateinit var auth: FirebaseAuth
     private lateinit var userDb: DatabaseReference
@@ -47,9 +52,11 @@ class HomeActivity : AppCompatActivity() {
         initializeViews()
         setupFirebase()
         setupDatabase()
+        setupViewModel()
         setupRecyclerView()
         loadUserName()
-        loadData()
+        observeUi()
+        seedDataIfNeeded()
     }
 
     private fun initializeViews() {
@@ -72,6 +79,20 @@ class HomeActivity : AppCompatActivity() {
 
     private fun setupDatabase() {
         database = AppDatabase.getDatabase(this)
+        repository = TherapyRepository(database.therapyDao())
+    }
+
+    private fun setupViewModel() {
+        val factory = object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                if (modelClass.isAssignableFrom(HomeViewModel::class.java)) {
+                    @Suppress("UNCHECKED_CAST")
+                    return HomeViewModel(repository) as T
+                }
+                throw IllegalArgumentException("Unknown ViewModel class")
+            }
+        }
+        viewModel = ViewModelProvider(this, factory)[HomeViewModel::class.java]
     }
 
     private fun setupRecyclerView() {
@@ -82,21 +103,34 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadData() {
-        // Check if database is empty and add dummy data
+    private fun observeUi() {
         lifecycleScope.launch {
-            val count = database.therapyDao().getTherapyCount()
-            if (count == 0) {
-                insertDummyData()
+            repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { state ->
+                    // list
+                    therapyAdapter.submitList(state.therapies)
+                    // current therapy section
+                    if (state.currentTherapy != null) {
+                        tvNoCurrentTherapy.visibility = View.GONE
+                        tvCurrentTherapyName.visibility = View.VISIBLE
+                        tvCurrentTherapyTime.visibility = View.VISIBLE
+                        tvCurrentTherapyName.text = getString(R.string.current_therapy_name, state.currentTherapy.name)
+                        tvCurrentTherapyTime.text = getString(R.string.started_at_time, formatTime(state.currentTherapy.scheduledTime))
+                    } else {
+                        tvNoCurrentTherapy.visibility = View.VISIBLE
+                        tvCurrentTherapyName.visibility = View.GONE
+                        tvCurrentTherapyTime.visibility = View.GONE
+                        tvNoCurrentTherapy.text = getString(R.string.no_ongoing_therapy)
+                    }
+                }
             }
+        }
+    }
 
-            // Load current therapy
-            loadCurrentTherapy()
-
-            // Observe all therapies
-            database.therapyDao().getAllTherapies().collectLatest { therapies ->
-                therapyAdapter.submitList(therapies)
-            }
+    private fun seedDataIfNeeded() {
+        lifecycleScope.launch {
+            repository.ensureSeedData(buildDummyData())
+            viewModel.markLoaded()
         }
     }
 
@@ -116,35 +150,15 @@ class HomeActivity : AppCompatActivity() {
         })
     }
 
-    private suspend fun loadCurrentTherapy() {
-        val currentTherapy = database.therapyDao().getTherapyByStatus(TherapyStatus.ONGOING)
-
-        runOnUiThread {
-            if (currentTherapy != null) {
-                tvNoCurrentTherapy.visibility = View.GONE
-                tvCurrentTherapyName.visibility = View.VISIBLE
-                tvCurrentTherapyTime.visibility = View.VISIBLE
-
-                tvCurrentTherapyName.text = getString(R.string.current_therapy_name, currentTherapy.name)
-                tvCurrentTherapyTime.text = getString(R.string.started_at_time, formatTime(currentTherapy.scheduledTime))
-            } else {
-                tvNoCurrentTherapy.visibility = View.VISIBLE
-                tvCurrentTherapyName.visibility = View.GONE
-                tvCurrentTherapyTime.visibility = View.GONE
-                tvNoCurrentTherapy.text = getString(R.string.no_ongoing_therapy)
-            }
-        }
-    }
-
     private fun formatTime(date: Date): String {
         val formatter = java.text.SimpleDateFormat("hh:mm a", Locale.getDefault())
         return formatter.format(date)
     }
 
-    private suspend fun insertDummyData() {
+    private fun buildDummyData(): List<Therapy> {
         val calendar = Calendar.getInstance()
 
-        val dummyTherapies = listOf(
+        return listOf(
             // Completed therapies
             Therapy(
                 name = "Snehapanam",
@@ -212,7 +226,5 @@ class HomeActivity : AppCompatActivity() {
                 duration = 60
             )
         )
-
-        database.therapyDao().insertTherapies(dummyTherapies)
     }
 }
