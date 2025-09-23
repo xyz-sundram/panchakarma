@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">panchkarma</string>
+    <string name="welcome_plain">Welcome</string>
+    <string name="welcome_name">Welcome, %1$s</string>
+    <string name="current_therapy_name">Current Therapy: %1$s</string>
+    <string name="started_at_time">Started at %1$s</string>
+    <string name="no_ongoing_therapy">No ongoing therapy at the moment</string>
 </resources>

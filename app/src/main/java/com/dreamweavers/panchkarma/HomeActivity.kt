@@ -12,6 +12,12 @@ import com.dreamweavers.panchkarma.adapter.TherapyAdapter
 import com.dreamweavers.panchkarma.database.AppDatabase
 import com.dreamweavers.panchkarma.model.Therapy
 import com.dreamweavers.panchkarma.model.TherapyStatus
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.util.*
@@ -20,6 +26,10 @@ class HomeActivity : AppCompatActivity() {
 
     private lateinit var database: AppDatabase
     private lateinit var therapyAdapter: TherapyAdapter
+    private lateinit var auth: FirebaseAuth
+    private lateinit var userDb: DatabaseReference
+
+    private val DATABASE_URL = "https://panchkarma-28bc4-default-rtdb.asia-southeast1.firebasedatabase.app"
 
     // View references
     private lateinit var tvWelcome: TextView
@@ -35,8 +45,10 @@ class HomeActivity : AppCompatActivity() {
         setContentView(R.layout.activity_home)
 
         initializeViews()
+        setupFirebase()
         setupDatabase()
         setupRecyclerView()
+        loadUserName()
         loadData()
     }
 
@@ -50,7 +62,12 @@ class HomeActivity : AppCompatActivity() {
         recyclerView = findViewById(R.id.recyclerViewTherapies)
 
         // Set patient name (placeholder for now)
-        tvWelcome.text = "Welcome, John Doe"
+        tvWelcome.text = getString(R.string.welcome_plain)
+    }
+
+    private fun setupFirebase() {
+        auth = FirebaseAuth.getInstance()
+        userDb = FirebaseDatabase.getInstance(DATABASE_URL).getReference("users")
     }
 
     private fun setupDatabase() {
@@ -83,6 +100,22 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
+    private fun loadUserName() {
+        val userId = auth.currentUser?.uid ?: return
+        userDb.child(userId).child("name").addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val name = snapshot.getValue(String::class.java)
+                if (!name.isNullOrBlank()) {
+                    tvWelcome.text = getString(R.string.welcome_name, name)
+                }
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                // Ignore; keep default welcome text
+            }
+        })
+    }
+
     private suspend fun loadCurrentTherapy() {
         val currentTherapy = database.therapyDao().getTherapyByStatus(TherapyStatus.ONGOING)
 
@@ -92,13 +125,13 @@ class HomeActivity : AppCompatActivity() {
                 tvCurrentTherapyName.visibility = View.VISIBLE
                 tvCurrentTherapyTime.visibility = View.VISIBLE
 
-                tvCurrentTherapyName.text = "Current Therapy: ${currentTherapy.name}"
-                tvCurrentTherapyTime.text = "Started at ${formatTime(currentTherapy.scheduledTime)}"
+                tvCurrentTherapyName.text = getString(R.string.current_therapy_name, currentTherapy.name)
+                tvCurrentTherapyTime.text = getString(R.string.started_at_time, formatTime(currentTherapy.scheduledTime))
             } else {
                 tvNoCurrentTherapy.visibility = View.VISIBLE
                 tvCurrentTherapyName.visibility = View.GONE
                 tvCurrentTherapyTime.visibility = View.GONE
-                tvNoCurrentTherapy.text = "No ongoing therapy at the moment"
+                tvNoCurrentTherapy.text = getString(R.string.no_ongoing_therapy)
             }
         }
     }
