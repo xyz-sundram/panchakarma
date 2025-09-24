@@ -11,6 +11,8 @@
     <!-- Background Colors -->
     <color name="background">#F5F7FA</color>
     <color name="card_current">#FFFFFF</color>
+    <color name="input_bg">#FFFFFFFF</color>
+    <color name="input_stroke">#CCCCCC</color>
 
     <!-- Text Colors -->
     <color name="text_primary">#2C3E50</color>
