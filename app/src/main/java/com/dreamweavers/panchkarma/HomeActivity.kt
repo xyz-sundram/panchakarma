@@ -1,11 +1,13 @@
 package com.dreamweavers.panchkarma
 
 import android.os.Bundle
+import android.content.Intent
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.lifecycle.ViewModel
+import com.google.android.material.button.MaterialButton
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -45,6 +47,10 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var tvCurrentTherapyTime: TextView
     private lateinit var recyclerView: RecyclerView
     private lateinit var tvNoCurrentTherapy: TextView
+    
+    // Prototype navigation buttons
+    private lateinit var btnSwitchToEnrolled: MaterialButton
+    private lateinit var btnSwitchToNonEnrolled: MaterialButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,6 +74,12 @@ class HomeActivity : AppCompatActivity() {
         tvCurrentTherapyTime = findViewById(R.id.tvCurrentTherapyTime)
         tvNoCurrentTherapy = findViewById(R.id.tvNoCurrentTherapy)
         recyclerView = findViewById(R.id.recyclerViewTherapies)
+
+        // Initialize prototype navigation buttons
+        btnSwitchToEnrolled = findViewById(R.id.btnSwitchToEnrolled)
+        btnSwitchToNonEnrolled = findViewById(R.id.btnSwitchToNonEnrolled)
+
+        setupPrototypeNavigation()
 
         // Set patient name (placeholder for now)
         tvWelcome.text = getString(R.string.welcome_plain)
@@ -94,6 +106,18 @@ class HomeActivity : AppCompatActivity() {
             }
         }
         viewModel = ViewModelProvider(this, factory)[HomeViewModel::class.java]
+    }
+
+    private fun setupPrototypeNavigation() {
+        btnSwitchToEnrolled.setOnClickListener {
+            // This is the current activity, so just finish and recreate
+            recreate()
+        }
+
+        btnSwitchToNonEnrolled.setOnClickListener {
+            startActivity(Intent(this, NonEnrolledUserHomeActivity::class.java))
+            finish()
+        }
     }
 
     private fun setupRecyclerView() {

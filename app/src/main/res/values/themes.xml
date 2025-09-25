@@ -12,9 +12,15 @@
         <item name="colorSecondaryVariant">@color/accent</item>
         <item name="colorOnSecondary">@android:color/white</item>
 
-        <!-- Status bar color -->
-        <item name="android:statusBarColor">@color/primary_dark</item>
+        <!-- System UI customization -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
 
+        <!-- Edge-to-edge support -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        
         <!-- Background colors -->
         <item name="android:windowBackground">@color/background</item>
     </style>

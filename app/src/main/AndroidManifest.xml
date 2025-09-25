@@ -16,6 +16,11 @@
             android:name=".HomeActivity"
             android:exported="false" />
 
+        <!-- Non-enrolled user home screen -->
+        <activity
+            android:name=".NonEnrolledUserHomeActivity"
+            android:exported="false" />
+
         <!-- Phone number + OTP login screen -->
         <activity
             android:name=".OtpActivity"

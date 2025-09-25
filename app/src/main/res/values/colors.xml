@@ -10,14 +10,17 @@
 
     <!-- Background Colors -->
     <color name="background">#F5F7FA</color>
+    <color name="background_main">#FFFFFF</color>
+    <color name="background_card">#FAFAFA</color>
+    <color name="background_highlight">#F8F9FA</color>
     <color name="card_current">#FFFFFF</color>
     <color name="input_bg">#FFFFFFFF</color>
     <color name="input_stroke">#CCCCCC</color>
 
     <!-- Text Colors -->
-    <color name="text_primary">#2C3E50</color>
-    <color name="text_secondary">#5D6D7E</color>
-    <color name="text_tertiary">#85929E</color>
+    <color name="text_primary">#2D3436</color>
+    <color name="text_secondary">#636E72</color>
+    <color name="text_tertiary">#B2BEC3</color>
 
     <!-- Status Colors -->
     <color name="completed_bg">#E8F5E9</color>
@@ -29,5 +32,17 @@
     <color name="success">#4CAF50</color>
     <color name="warning">#FFC107</color>
     <color name="info">#2196F3</color>
+
+    <!-- Pastel Colors for Non-Enrolled UI -->
+    <color name="pastel_primary">#A8D5BA</color>
+    <color name="pastel_primary_light">#CBE6D6</color>
+    <color name="pastel_secondary">#F7D794</color>
+    <color name="pastel_accent">#F3A683</color>
+    <color name="button_primary">@color/pastel_primary</color>
+    <color name="button_text">#FFFFFF</color>
+
+    <!-- Component Colors -->
+    <color name="card_shadow">#1A000000</color>
+    <color name="divider">#E0E0E0</color>
 
 </resources>
