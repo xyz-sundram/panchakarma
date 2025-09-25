@@ -16,10 +16,15 @@
             android:name=".HomeActivity"
             android:exported="false" />
 
-        <!-- Non-enrolled user home screen -->
+        <!-- Non-enrolled user home screen (default launcher) -->
         <activity
             android:name=".NonEnrolledUserHomeActivity"
-            android:exported="false" />
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <!-- Phone number + OTP login screen -->
         <activity
@@ -30,15 +35,10 @@
             android:exported="false" />
 
 
-        <!-- Welcome splash screen (app entry point) -->
+        <!-- Welcome splash screen (no longer launcher) -->
         <activity
             android:name=".WelcomeActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false" />
 
         <receiver
             android:name=".notifications.ReminderReceiver"

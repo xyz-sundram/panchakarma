@@ -180,13 +180,38 @@ class NonEnrolledUserHomeActivity : AppCompatActivity() {
             finish()
         }
         binding.btnFindCenter.setOnClickListener {
-            // TODO: Implement center search functionality
-            Toast.makeText(this, "Finding centers near you...", Toast.LENGTH_SHORT).show()
+            showEnrollDialog()
         }
     }
 
     private fun onCenterBookClicked(center: TherapyCenter) {
         showBookingSheet(center)
+    }
+
+    private fun showEnrollDialog() {
+        val inputLayout = com.google.android.material.textfield.TextInputLayout(this)
+        val input = com.google.android.material.textfield.TextInputEditText(this)
+        inputLayout.hint = "Enter course code"
+        inputLayout.addView(input)
+
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Enroll in Therapy")
+            .setMessage("Enter the course code provided by your center")
+            .setView(inputLayout)
+            .setPositiveButton("Enroll") { d, _ ->
+                val code = input.text?.toString()?.trim().orEmpty()
+                if (code.isEmpty()) {
+                    Toast.makeText(this, "Please enter a code", Toast.LENGTH_SHORT).show()
+                } else {
+                    // Demo: just open HomeActivity
+                    startActivity(android.content.Intent(this, HomeActivity::class.java))
+                    finish()
+                }
+                d.dismiss()
+            }
+            .setNegativeButton("Cancel") { d, _ -> d.dismiss() }
+            .create()
+        dialog.show()
     }
 
     private fun showBookingSheet(center: TherapyCenter) {

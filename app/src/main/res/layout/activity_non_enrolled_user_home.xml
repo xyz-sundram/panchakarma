@@ -192,7 +192,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="24dp"
             android:padding="16dp"
-            android:text="Find a Centre Near You"
+            android:text="Enroll in Therapy"
             android:textSize="16sp"
             android:textAllCaps="false"
             app:cornerRadius="8dp"
