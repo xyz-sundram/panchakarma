@@ -38,7 +38,7 @@
     <color name="pastel_primary_light">#CBE6D6</color>
     <color name="pastel_secondary">#F7D794</color>
     <color name="pastel_accent">#F3A683</color>
-    <color name="button_primary">@color/pastel_primary</color>
+    <color name="button_primary">@color/primary</color>
     <color name="button_text">#FFFFFF</color>
 
     <!-- Component Colors -->
