@@ -9,44 +9,6 @@
     android:fitsSystemWindows="true"
     tools:context=".HomeActivity">
 
-    <!-- Prototype Navigation Buttons -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardPrototypeNav"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="4dp"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Prototype Navigation"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:layout_marginBottom="8dp"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSwitchToEnrolled"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Switch to Enrolled User Home"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSwitchToNonEnrolled"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Switch to Non-Enrolled User Home"/>
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
     <!-- Fixed header strip -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBar"
@@ -56,17 +18,41 @@
         android:elevation="4dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardPrototypeNav">
+        app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/tvWelcome"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="20dp"
-            android:text="Welcome, Patient Name"
-            android:textColor="@android:color/white"
-            android:textSize="24sp"
-            android:fontFamily="sans-serif-medium"/>
+            android:padding="12dp">
+
+            <ImageButton
+                android:id="@+id/btnSwitchToggle"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Switch home"
+                android:tint="@android:color/white"
+                android:src="@android:drawable/ic_menu_rotate"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <TextView
+                android:id="@+id/tvWelcome"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Welcome, Patient Name"
+                android:textColor="@android:color/white"
+                android:textSize="24sp"
+                android:fontFamily="sans-serif-medium"
+                app:layout_constraintStart_toEndOf="@id/btnSwitchToggle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:paddingStart="8dp"
+                android:paddingEnd="16dp"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
 

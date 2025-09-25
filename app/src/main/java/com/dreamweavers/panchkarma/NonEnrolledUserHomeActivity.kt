@@ -175,6 +175,10 @@ class NonEnrolledUserHomeActivity : AppCompatActivity() {
     }
 
     private fun setupClickListeners() {
+        binding.root.findViewById<android.widget.ImageButton>(R.id.btnSwitchToggle)?.setOnClickListener {
+            startActivity(android.content.Intent(this, HomeActivity::class.java))
+            finish()
+        }
         binding.btnFindCenter.setOnClickListener {
             // TODO: Implement center search functionality
             Toast.makeText(this, "Finding centers near you...", Toast.LENGTH_SHORT).show()

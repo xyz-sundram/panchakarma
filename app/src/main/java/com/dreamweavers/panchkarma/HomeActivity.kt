@@ -48,9 +48,8 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var tvNoCurrentTherapy: TextView
     
-    // Prototype navigation buttons
-    private lateinit var btnSwitchToEnrolled: MaterialButton
-    private lateinit var btnSwitchToNonEnrolled: MaterialButton
+    // Header toggle
+    private lateinit var btnSwitchToggle: android.widget.ImageButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,11 +74,8 @@ class HomeActivity : AppCompatActivity() {
         tvNoCurrentTherapy = findViewById(R.id.tvNoCurrentTherapy)
         recyclerView = findViewById(R.id.recyclerViewTherapies)
 
-        // Initialize prototype navigation buttons
-        btnSwitchToEnrolled = findViewById(R.id.btnSwitchToEnrolled)
-        btnSwitchToNonEnrolled = findViewById(R.id.btnSwitchToNonEnrolled)
-
-        setupPrototypeNavigation()
+        btnSwitchToggle = findViewById(R.id.btnSwitchToggle)
+        setupHeaderToggle()
 
         // Set patient name (placeholder for now)
         tvWelcome.text = getString(R.string.welcome_plain)
@@ -108,13 +104,8 @@ class HomeActivity : AppCompatActivity() {
         viewModel = ViewModelProvider(this, factory)[HomeViewModel::class.java]
     }
 
-    private fun setupPrototypeNavigation() {
-        btnSwitchToEnrolled.setOnClickListener {
-            // This is the current activity, so just finish and recreate
-            recreate()
-        }
-
-        btnSwitchToNonEnrolled.setOnClickListener {
+    private fun setupHeaderToggle() {
+        btnSwitchToggle.setOnClickListener {
             startActivity(Intent(this, NonEnrolledUserHomeActivity::class.java))
             finish()
         }
