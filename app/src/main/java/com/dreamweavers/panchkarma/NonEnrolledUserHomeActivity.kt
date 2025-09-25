@@ -15,6 +15,8 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textfield.TextInputEditText
 import com.bumptech.glide.Glide
+import com.dreamweavers.panchkarma.core.Navigator
+import com.dreamweavers.panchkarma.ui.BookingUi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -176,8 +178,7 @@ class NonEnrolledUserHomeActivity : AppCompatActivity() {
 
     private fun setupClickListeners() {
         binding.root.findViewById<android.widget.ImageButton>(R.id.btnSwitchToggle)?.setOnClickListener {
-            startActivity(android.content.Intent(this, HomeActivity::class.java))
-            finish()
+            Navigator.toHome(this)
         }
         binding.btnFindCenter.setOnClickListener {
             showEnrollDialog()
@@ -185,7 +186,7 @@ class NonEnrolledUserHomeActivity : AppCompatActivity() {
     }
 
     private fun onCenterBookClicked(center: TherapyCenter) {
-        showBookingSheet(center)
+        BookingUi.show(this, center) { /* reserved for analytics later */ }
     }
 
     private fun showEnrollDialog() {
@@ -204,7 +205,7 @@ class NonEnrolledUserHomeActivity : AppCompatActivity() {
                     Toast.makeText(this, "Please enter a code", Toast.LENGTH_SHORT).show()
                 } else {
                     // Demo: just open HomeActivity
-                    startActivity(android.content.Intent(this, HomeActivity::class.java))
+                    Navigator.toHome(this)
                     finish()
                 }
                 d.dismiss()
@@ -214,90 +215,5 @@ class NonEnrolledUserHomeActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun showBookingSheet(center: TherapyCenter) {
-        val dialog = BottomSheetDialog(this)
-        val view = LayoutInflater.from(this).inflate(R.layout.bottom_sheet_booking, null)
-        dialog.setContentView(view)
-
-        val etDate = view.findViewById<TextInputEditText>(R.id.etDate)
-        val chipGroupSlots = view.findViewById<ChipGroup>(R.id.chipGroupSlots)
-        val rgMode = view.findViewById<RadioGroup>(R.id.rgMode)
-        val rbCenter = view.findViewById<RadioButton>(R.id.rbCenter)
-        val rbVideo = view.findViewById<RadioButton>(R.id.rbVideo)
-        val tvResultLabel = view.findViewById<TextView>(R.id.tvResultLabel)
-        val ivQr = view.findViewById<ImageView>(R.id.ivQr)
-        val tvLink = view.findViewById<TextView>(R.id.tvLink)
-        val btnConfirm = view.findViewById<com.google.android.material.button.MaterialButton>(R.id.btnConfirm)
-
-        // Populate demo slots
-        val slots = listOf("9:00 AM", "10:30 AM", "12:00 PM", "2:00 PM", "4:30 PM")
-        slots.forEachIndexed { index, label ->
-            val chip = Chip(this).apply {
-                text = label
-                isCheckable = true
-                id = index + 1
-            }
-            chipGroupSlots.addView(chip)
-        }
-
-        // Date picker
-        etDate.setOnClickListener {
-            val cal = java.util.Calendar.getInstance()
-            val picker = DatePickerDialog(
-                this,
-                { _, y, m, d ->
-                    etDate.setText(String.format("%02d/%02d/%04d", d, m + 1, y))
-                },
-                cal.get(java.util.Calendar.YEAR),
-                cal.get(java.util.Calendar.MONTH),
-                cal.get(java.util.Calendar.DAY_OF_MONTH)
-            )
-            picker.datePicker.minDate = System.currentTimeMillis()
-            picker.show()
-        }
-
-        fun updateResultPreview() {
-            ivQr.visibility = android.view.View.GONE
-            tvLink.visibility = android.view.View.GONE
-            tvResultLabel.text = "Details will appear here"
-        }
-
-        rgMode.setOnCheckedChangeListener { _, _ -> updateResultPreview() }
-        chipGroupSlots.setOnCheckedStateChangeListener { _, _ -> updateResultPreview() }
-
-        btnConfirm.setOnClickListener {
-            val date = etDate.text?.toString()?.trim().orEmpty()
-            val slotId = chipGroupSlots.checkedChipId
-            val slotText = chipGroupSlots.findViewById<Chip>(slotId)?.text?.toString().orEmpty()
-            val isVideo = rgMode.checkedRadioButtonId == rbVideo.id
-
-            if (date.isEmpty() || slotText.isEmpty()) {
-                Toast.makeText(this, "Please choose date and slot", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (isVideo) {
-                // Demo meet link
-                val meetLink = "https://meet.google.com/demo-${center.id.takeLast(3)}-${slotId}"
-                tvResultLabel.text = "Your video consultation link:"
-                tvLink.text = meetLink
-                tvLink.visibility = android.view.View.VISIBLE
-                ivQr.visibility = android.view.View.GONE
-            } else {
-                // Demo QR: show placeholder drawable if available
-                tvResultLabel.text = "Show this QR at centre reception:"
-                val token = (100000..999999).random()
-                val data = "CENTER-${center.id}-${date}-${slotId}-${token}"
-                val qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" +
-                        java.net.URLEncoder.encode(data, "UTF-8")
-                Glide.with(ivQr).load(qrUrl).into(ivQr)
-                ivQr.visibility = android.view.View.VISIBLE
-                tvLink.visibility = android.view.View.GONE
-            }
-
-            Toast.makeText(this, "Booked at ${center.name} on $date, $slotText", Toast.LENGTH_SHORT).show()
-        }
-
-        dialog.show()
-    }
+    // booking UI extracted into BookingUi
 }

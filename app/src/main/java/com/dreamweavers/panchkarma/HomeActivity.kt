@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.lifecycle.ViewModel
 import com.google.android.material.button.MaterialButton
+import com.dreamweavers.panchkarma.core.Navigator
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -105,10 +106,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun setupHeaderToggle() {
-        btnSwitchToggle.setOnClickListener {
-            startActivity(Intent(this, NonEnrolledUserHomeActivity::class.java))
-            finish()
-        }
+        btnSwitchToggle.setOnClickListener { Navigator.toNonEnrolled(this) }
     }
 
     private fun setupRecyclerView() {
