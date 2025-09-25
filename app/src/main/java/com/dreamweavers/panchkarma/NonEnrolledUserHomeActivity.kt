@@ -1,5 +1,7 @@
 package com.dreamweavers.panchkarma
 
+import com.dreamweavers.panchkarma.R
+
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -94,18 +96,18 @@ class NonEnrolledUserHomeActivity : AppCompatActivity() {
         // Load testimonials
         val testimonials = listOf(
             Testimonial(
-                "1",
-                "Sarah Johnson",
-                "After 21 days of Panchakarma, I felt lighter, healthier, and mentally calm. The transformation was incredible!",
-                "https://example.com/sarah.jpg",
-                21
+                id = "1",
+                name = "Sarah Johnson",
+                description = "After 21 days of Panchakarma, I felt lighter, healthier, and mentally calm. The transformation was incredible!",
+                duration = 21,
+                imageResId = R.drawable.testimonial1
             ),
             Testimonial(
-                "2",
-                "Michael Chen",
-                "The ancient wisdom combined with modern care gave me a new perspective on holistic health.",
-                "https://example.com/michael.jpg",
-                14
+                id = "2",
+                name = "Michael Chen",
+                description = "The ancient wisdom combined with modern care gave me a new perspective on holistic health.",
+                duration = 14,
+                imageResId = R.drawable.testimonial2
             )
         )
         testimonialAdapter.submitList(testimonials)
@@ -113,20 +115,20 @@ class NonEnrolledUserHomeActivity : AppCompatActivity() {
         // Load centers
         val centers = listOf(
             TherapyCenter(
-                "1",
-                "Ayurveda Wellness Center",
-                "123 Health Street, Mumbai",
-                "https://example.com/center1.jpg",
-                4.5f,
-                2.5f
+                id = "1",
+                name = "Ayurveda Wellness Center",
+                location = "123 Health Street, Mumbai",
+                imageResId = R.drawable.centre1,
+                rating = 4.5f,
+                distance = 2.5f
             ),
             TherapyCenter(
-                "2",
-                "Traditional Healing Hub",
-                "456 Nature Road, Delhi",
-                "https://example.com/center2.jpg",
-                4.8f,
-                3.2f
+                id = "2",
+                name = "Traditional Healing Hub",
+                location = "456 Nature Road, Delhi",
+                imageResId = R.drawable.centre2,
+                rating = 4.8f,
+                distance = 3.2f
             )
         )
         centerAdapter.submitList(centers)

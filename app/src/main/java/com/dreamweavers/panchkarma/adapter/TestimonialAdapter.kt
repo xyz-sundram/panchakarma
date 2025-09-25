@@ -34,10 +34,20 @@ class TestimonialAdapter : ListAdapter<Testimonial, TestimonialAdapter.Testimoni
                 tvTestimonialDuration.text = "${testimonial.duration} days journey"
                 tvTestimonialDescription.text = testimonial.description
 
-                Glide.with(ivTestimonialImage)
-                    .load(testimonial.imageUrl)
-                    .centerCrop()
-                    .into(ivTestimonialImage)
+                // Load the image using Glide
+                if (testimonial.imageResId != 0) {
+                    // Load from drawable resource
+                    Glide.with(ivTestimonialImage.context)
+                        .load(testimonial.imageResId)
+                        .centerCrop()
+                        .into(ivTestimonialImage)
+                } else if (!testimonial.imageUrl.isNullOrEmpty()) {
+                    // Load from URL
+                    Glide.with(ivTestimonialImage.context)
+                        .load(testimonial.imageUrl)
+                        .centerCrop()
+                        .into(ivTestimonialImage)
+                }
             }
         }
     }

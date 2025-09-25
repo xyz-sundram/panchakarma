@@ -37,10 +37,20 @@ class TherapyCenterAdapter(
                 tvLocation.text = center.location
                 tvDistance.text = String.format("%.1f km away", center.distance)
 
-                Glide.with(ivCenterImage)
-                    .load(center.imageUrl)
-                    .centerCrop()
-                    .into(ivCenterImage)
+                // Load the image using Glide
+                if (center.imageResId != 0) {
+                    // Load from drawable resource
+                    Glide.with(ivCenterImage)
+                        .load(center.imageResId)
+                        .centerCrop()
+                        .into(ivCenterImage)
+                } else if (!center.imageUrl.isNullOrEmpty()) {
+                    // Load from URL
+                    Glide.with(ivCenterImage)
+                        .load(center.imageUrl)
+                        .centerCrop()
+                        .into(ivCenterImage)
+                }
 
                 btnBookNow.setOnClickListener {
                     onBookClicked(center)

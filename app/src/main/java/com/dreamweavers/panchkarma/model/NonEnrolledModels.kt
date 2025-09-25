@@ -1,18 +1,11 @@
 package com.dreamweavers.panchkarma.model
 
-data class Testimonial(
-    val id: String,
-    val name: String,
-    val description: String,
-    val imageUrl: String,
-    val duration: Int // duration in days
-)
-
 data class TherapyCenter(
     val id: String,
     val name: String,
     val location: String,
-    val imageUrl: String,
+    val imageUrl: String? = null,
+    val imageResId: Int = 0,
     val rating: Float,
     val distance: Float // in kilometers
 )
