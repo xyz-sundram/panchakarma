@@ -11,14 +11,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Panchkarma">
 
-        <!-- Home screen after login -->
+        <!-- Welcome screen (launcher) -->
         <activity
-            android:name=".HomeActivity"
-            android:exported="false" />
-
-        <!-- Non-enrolled user home screen (default launcher) -->
-        <activity
-            android:name=".NonEnrolledUserHomeActivity"
+            android:name=".WelcomeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -31,13 +26,19 @@
             android:name=".OtpActivity"
             android:exported="false" />
 
-        <activity android:name=".PostAuth"
+        <!-- Post authentication registration -->
+        <activity 
+            android:name=".PostAuth"
             android:exported="false" />
 
-
-        <!-- Welcome splash screen (no longer launcher) -->
+        <!-- Home screen after login -->
         <activity
-            android:name=".WelcomeActivity"
+            android:name=".HomeActivity"
+            android:exported="false" />
+
+        <!-- Non-enrolled user home screen -->
+        <activity
+            android:name=".NonEnrolledUserHomeActivity"
             android:exported="false" />
 
         <receiver
